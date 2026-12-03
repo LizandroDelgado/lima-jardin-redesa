@@ -2,6 +2,8 @@
 
 Estado al 9 de noviembre de 2026, 22:00. Este documento resume todo lo hecho para continuar el proyecto en otra cuenta de Claude.
 
+> **IMPORTANTE (3 dic 2026): el proyecto ya NO está en la laptop MSI.** La MSI se devolvió y su carpeta `LimaJardin_REDESA` quedó vacía. El respaldo completo (381 archivos, ~603 MB, verificado) está en el repositorio privado de GitHub **LizandroDelgado/lima-jardin-redesa** (rama `main`), con la misma estructura de carpetas que tenía la laptop. Para trabajar de nuevo: clonar o descargar el ZIP desde GitHub en otra computadora y conectar esa carpeta. El sitio sigue en línea en Cloudflare (https://lima-jardin-redesa.redesa.workers.dev); la carpeta para actualizarlo está en `ENTREGA_CLIENTE (con marca de agua)/LimaJardin_REDESA_Netlify_v2/` dentro del repositorio.
+
 ---
 
 ## 1. Cómo arrancar en la cuenta nueva
@@ -203,3 +205,68 @@ Siguiente: retoques (letrero acceso con `acceso.png`; luces sobre lotes en aveni
 - Al regrabar con PIL se elimina el metadato C2PA que trae Gemini en los originales (verificado: 0 archivos de entrega con c2pa). Los originales en `imagenes_gemini_finales` SÍ lo traen: nunca enviarlos directo.
 - `herramientas\wm.py` actualizado: acepta escala manual y en verticales sube la insignia sobre la leyenda.
 - Siguiente: sitio para Netlify, presentación (con diapositivas de siguientes pasos y observaciones), video.
+
+### Sitio Netlify v2 (12 nov 2026, 16:20)
+- Carpeta lista para arrastrar en Netlify > sitio lima-jardin-redesa > Deploys: `ENTREGA_CLIENTE (con marca de agua)\LimaJardin_REDESA_Netlify_v2` (index.html directamente adentro).
+- Galería con las 14 imágenes de Gemini a 1920×1080 con marca de agua, textos actualizados (sin medidas de albercas, pendientes de validar), leyenda "Imágenes ilustrativas. Diseño sujeto a cambios." bajo la galería, en el visor de imágenes y en la nota del panel.
+- Las imágenes viejas del sitio se movieron a `renders_sitio_v1_blender` (fuera de la carpeta del sitio).
+- (Resuelto en v3, abajo.)
+
+### Sitio Netlify v3: modelo igual a las fotos + puntos de foto (12 nov 2026)
+- Mismo `index.html` en `LimaJardin_REDESA_Netlify_v2` (sobrescrito). Respaldo del anterior en `versiones_sitio\index_v2_antes_puntos_foto.html`.
+- Modelo 3D actualizado a las fotos: acceso en bulevar (concreto, caseta en camellón, plumas, banquetas 1.0 m, esquinas R=4, portal de piedra con letrero), calle de asfalto, barda crema con columnas y base de piedra, palma real en la avenida, jacarandas y primaveras, bugambilias, sombrillas gris oscuro.
+- 11 puntos de foto (cámara verde lima) con la misma cámara de Blender de cada vista: aérea, acceso, avenida, parque, juegos, fuente, alberca, terraza, área verde 1 (club), temazcal, mirador. Al tocar: vuelo de 2 s y se funde a la foto; anterior/siguiente, Ver de noche (acceso, alberca, mirador), Volver al 3D, Esc y flechas. Conos verdes en el piso muestran hacia dónde mira cada foto.
+- Botón principal "Recorrido por las fotos" (≈1 min, pasa por las 11 y muestra las de noche). El vuelo viejo quedó como "Vuelo sobre el desarrollo".
+- Ajustes del panel: "Siempre visibles" (predeterminado) o "Solo con «Ver fotos»" (aparece botón Ver fotos junto a Caminar). Se recuerda en el navegador del visitante.
+- La galería del panel ahora abre cada foto desde su punto.
+- Pendiente: el usuario lo publica arrastrando la carpeta en Netlify > Deploys.
+
+### Presentación en línea (12 nov 2026)
+- Decisión: presentación en línea con link, dentro del mismo sitio de Netlify: `lima-jardin-redesa.netlify.app/presentacion` (no se usa link de otra plataforma para no delatar con qué se hizo).
+- Archivos: `LimaJardin_REDESA_Netlify_v2\presentacion\` (index.html, plano.jpg, visor.jpg); usa las imágenes de `..\renders\`. El visor tiene botón "Ver presentación".
+- 14 diapositivas: portada (acceso noche), el desarrollo (aérea + datos), plano de distribución, acceso, avenida, parque lineal, casa club y alberca, área verde 1, área verde 2, recorrido 3D, qué incluye, puntos a validar (calle de acceso 1.0/3.0/2.0, alberca 15×5 vs 18×4, donación, camino de acceso), siguientes pasos (revisión, aprobación, ajustes, entrega final) + servicios adicionales sin precio (video para redes, 360°, video animado), contacto con WhatsApp.
+- Cada diapositiva lleva pie "REDESA · Propuesta" y la leyenda. En compu: flechas, clic, deslizar, pantalla completa (F). En celular vertical se ve como página que se desplaza.
+- Decisión: el video queda como servicio adicional, no se incluye en este paquete.
+
+### Ajustes al visor 3D (12 nov 2026, noche)
+- Banquetas reconstruidas por manzana (desde `blocks` del plano, en coordenadas u/v): adoquín 1.8 m + franja verde 1.0 m, esquinas a escuadra, adoquín alineado con la calle, guarnición. Sin banqueta en lados contra la barda, parques o el bulevar.
+- Se quitó la ciclovía y la tira de cantera de la avenida (la foto de avenida no la tiene). Etiqueta "Ciclovía" eliminada.
+- Sobrantes de 1 m dentro de las manzanas (lotes de 171 m² de 9 m de frente) ahora con pasto.
+- Banquetas del bulevar de acceso arrancan en u = 266.2 para cerrar la esquina con la calle transversal.
+- Botón "Etiquetas" en la columna derecha + interruptores "Nombres de amenidades" y "Números de lote"; en celular arrancan ocultas.
+- Cuadro de título retráctil (pastilla "Lima Jardín"); en celular se retrae a los 4 s o al tocar el modelo.
+- Protecciones: difuminado al perder el foco o cambiar de app, tecla Imprimir pantalla (y Cmd+Shift+3/4/5 en Mac), sin clic derecho ni arrastrar imágenes. También en la presentación. No impiden capturas al 100 %.
+- Panel sin difuminado de fondo (corrige la parte baja en blanco con "Atardecer" en Chrome).
+- Presentación: el escalón de 1 m en la manzana 1 (F2 171 m² 9 m vs F1 200 m² 10 m, viene así del plano) agregado a "Puntos a validar".
+- Respaldo: `versiones_sitio\index_v3_antes_banquetas.html`.
+
+### Buscador y lotes (12 nov 2026, 19:00)
+- Botón "Etiquetas" solo quita/pone nombres de amenidades (en celular arrancan ocultas). Números de lote fijos y siempre visibles; se quitó su interruptor.
+- Etiqueta de lote: "L-4" + "F2 · 171 m²" (la numeración se repite en cada fracción).
+- Buscador (lupa en la columna derecha): acepta "4", "F2 L4", "F2 M1 L4"; lista con fracción, manzana y m²; al tocar vuela al lote, lo resalta parpadeando y abre la ficha.
+- Ficha con botón "Compartir lote": en celular abre compartir del teléfono; en compu copia el link `lima-jardin-redesa.netlify.app/#F2-M1-L4`, que abre el visor directo en ese lote.
+- Filtro por tamaño: solo si el cliente lo pide.
+- Presentación diapositiva 10 actualizada (buscador y link por lote). Respaldo: `versiones_sitio\index_v4_antes_buscador.html`.
+
+### Hospedaje en Cloudflare (12 nov 2026, 20:00)
+- Netlify gratis (300 créditos/mes, 15 por deploy, pausa al acabarse) no alcanzaba. Vercel gratis no permite uso comercial.
+- Sitio movido a Cloudflare (Workers con archivos estáticos, gratis, sin límite de visitas): **https://lima-jardin-redesa.redesa.workers.dev** y **/presentacion**. Subdominio de la cuenta: `redesa`.
+- Para actualizar: Cloudflare > Compute > Workers & Pages > lima-jardin-redesa > New deployment > arrastrar la carpeta `LimaJardin_REDESA_Netlify_v2`.
+- Cuando el cliente pague: dominio propio (p. ej. limajardin.mx) conectado al proyecto, o subir la carpeta a una cuenta de Cloudflare de REDESA.
+- Visor: las fotos de los puntos se muestran completas (contain) con la cámara 3D ajustada al encuadre; antes se recortaban en pantallas anchas.
+
+### Avenida 10 m y revisión de calles (12 nov 2026, 20:20)
+- Avenida de 10 m en todo su largo (bordes de manzana F2/F3 movidos de v 41/29 a 40/30 solo para banquetas; lotes sin cambio; el metro sobrante con pasto). Agregado a "Puntos a validar" de la presentación (en el plano F2 y F3 tienen 12 m).
+- Parques (parque lineal y área verde 1) con banqueta donde dan a calle, para que los remates de calle queden a escuadra (p. ej. calle u 158-170 que llega a la barda).
+- Regla general: palmas, árboles y luminarias que caían en el arroyo se mueven automáticamente al pasto o banqueta más cercana (3 movidos, 0 quitados).
+- Respaldo: `versiones_sitio\index_v5_antes_avenida10m.html`.
+- (20:30) Fotos de los puntos regresan a pantalla llena (cover, sin franjas); botón "Pantalla completa" en el visor de fotos (en monitores 16:9 se ve la foto entera). No aparece en iPhone porque Safari no lo permite.
+- (20:35) Junto a la plaza fuente: solo 2 palmas sobre pasto (u 106.6 y 109.8), sin jacaranda. Árboles de calle que caían en el arroyo ahora se quitan (no se mueven al parque).
+- (20:40) Botón de pantalla completa también en la columna de botones del visor (arriba de la lupa).
+- (20:50) Vuelo sobre el desarrollo: acelera en 1.2 s, velocidad constante y frena 3 s al final (antes tardaba en arrancar). Botón 'Etiquetas' quitado; los nombres de amenidades solo se activan en Capas y vienen ocultos. Nota: al guardar en la MSI usar siempre un nombre nuevo en el archivo intermedio y verificar con md5 (la herramienta llegó a escribir versiones viejas).
+- (21:12) Se probó usar fotos verticales en celular y se descartó (recortaba demasiado). Regresa a como estaba: en celular vertical la foto horizontal completa. Las verticales quedaron en `versiones_sitio\renders_verticales_descartado`.
+- (13 nov, 11:00) PDF para el cliente: `ENTREGA_CLIENTE (con marca de agua)\Lima_Jardin_Residencial_Propuesta_REDESA.pdf` (30 págs, 21 MB): presentación (13 diapositivas) + galería de 14 imágenes con marca + página de verticales + contacto. Metadatos con autor Cristian Delgado Salcedo, sin menciones de IA. Fuentes Inter (Google Fonts no accesible al generar).
+- (11:15) PDF actualizado a 33 págs: después de la diapositiva del recorrido 3D se agregaron vista general 3D, plano de lotes (dibujado desde site.json con número, m² y fracción, con marca) y página con link al recorrido. Plano suelto: `ENTREGA_CLIENTE (con marca de agua)\REDESA_LimaJardin_plano_lotes.png`.
+- (11:35) Panel derecho ocultable en computadora (pestaña con flecha en su orilla); se oculta solo durante el vuelo y vuelve al terminar. Vuelo sobre el desarrollo ahora ≈2 min y recorre todo: acceso, avenida, área verde 1 y temazcal, fracción 1, área verde 2, fracción 2, parque lineal (terraza, fuente, alberca, casa club, juegos), fracción 3 y vista final.
+- (11:55) Columna de controles: se oculta durante el vuelo (junto con la brújula) y tiene un botón con flecha arriba para plegarla/desplegarla en cualquier momento.
+- (12:15) Modo grabación del vuelo: abrir `.../?grabar` en una compu con buena tarjeta de video; graba intro (3.5 s) + vuelo 2 min + cierre con contacto (5.5 s) a 1280x720 30 fps, con marca de agua, leyenda y nombre de zona, y descarga LimaJardin_Recorrido3D.mp4. Pendiente: usuario genera el video, lo pone en la carpeta del proyecto; se comprime a <25 MB para subirlo al sitio (/video) y se agrega página con link en el PDF.
