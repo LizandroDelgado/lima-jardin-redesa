@@ -1,0 +1,48 @@
+00:13.062  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[REDESA    0.8s] GPU: OPTIX ['NVIDIA GeForce RTX 4050 Laptop GPU']
+[REDESA    0.8s] generando texturas de vegetación
+[REDESA    1.7s] materiales
+C:\Users\heduv\Documents\LimaJardin_REDESA\comunes.py:194: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  try: m.use_nodes = True
+[REDESA    1.8s] textura adoquin <- pavement_05
+[REDESA    1.8s] textura calle <- patterned_cobblestone
+[REDESA    1.9s] textura banqueta <- concrete_pavement
+[REDESA    1.9s] textura piedra <- stone_wall
+[REDESA    1.9s] textura cantera <- sandstone_blocks_08
+[REDESA    2.0s] textura estuco <- white_stucco
+[REDESA    2.0s] textura tzalam <- wood_planks_dirt
+[REDESA    2.0s] textura palapa <- thatch_roof_angled
+[REDESA    2.1s] textura cesped <- leafy_grass
+[REDESA    2.1s] textura lote <- leafy_grass
+[REDESA    2.1s] textura tierra <- excavated_soil_wall
+[REDESA    2.1s] textura grava <- sandy_gravel_02
+[REDESA    2.2s] textura teja_barro <- clay_roof_tiles_02
+[REDESA    2.2s] vegetación
+[REDESA    7.0s] terreno
+[REDESA    8.1s] calles, banquetas y lotes
+[REDESA    8.2s] acceso
+[REDESA    8.2s] amenidades
+[REDESA    8.4s] árboles de calle y luminarias
+[REDESA    8.5s] contexto
+C:\Users\heduv\Documents\LimaJardin_REDESA\comunes.py:1667: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  try: world.use_nodes = True
+Info: Saved as "LimaJardin_comunes.blend"
+[REDESA    9.2s] escena lista: 4142 objetos
+[REDESA    9.3s] hdri kloofendal_48d_partly_cloudy_puresky {'az': 304.1015625, 'el': 47.8125, 'peak': 60449.79296875, 'mean': 1.1455304622650146}
+[REDESA    9.3s] acceso_top cielo HDRI kloofendal_48d_partly_cloudy_puresky
+00:28.125  render           | Saved: 'C:\Users\heduv\Documents\LimaJardin_REDESA\renders\_expo.png'
+[REDESA   16.0s] acceso_top exposición 0.02 media 0.437
+01:47.609  render           | Saved: 'C:\Users\heduv\Documents\LimaJardin_REDESA\renders\acceso_top.png'
+[REDESA   95.3s] LISTO acceso_top 86 s C:\Users\heduv\Documents\LimaJardin_REDESA\renders\acceso_top.png
+[REDESA   95.4s] hdri qwantani_dusk_2_puresky {'az': 302.34375, 'el': 11.953125, 'peak': 5.437325477600098, 'mean': 1.0939353704452515}
+[REDESA   95.4s] acceso cielo HDRI qwantani_dusk_2_puresky
+01:51.234  render           | Saved: 'C:\Users\heduv\Documents\LimaJardin_REDESA\renders\_expo.png'
+[REDESA   99.0s] acceso exposición -2.46 media 0.564
+01:54.297  render           | Saved: 'C:\Users\heduv\Documents\LimaJardin_REDESA\renders\_expo.png'
+[REDESA  102.0s] acceso exposición -1.97 media 0.223
+03:35.562  render           | Saved: 'C:\Users\heduv\Documents\LimaJardin_REDESA\renders\acceso.png'
+[REDESA  203.3s] LISTO acceso 108 s C:\Users\heduv\Documents\LimaJardin_REDESA\renders\acceso.png
+[REDESA  203.3s] TERMINADO
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit
