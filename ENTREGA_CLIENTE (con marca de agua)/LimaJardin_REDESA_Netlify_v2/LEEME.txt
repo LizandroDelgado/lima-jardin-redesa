@@ -1,0 +1,14 @@
+LIMA JARDÍN RESIDENCIAL · Render 3D interactivo
+Elaborado por REDESA
+
+CÓMO PUBLICARLO
+1. Sube TODA esta carpeta (index.html + carpeta "renders") a tu hosting o sitio web.
+2. Abre la dirección donde quedó index.html. Necesita conexión a internet.
+3. Para ponerle contraseña, actívala en tu hosting sobre esta carpeta.
+
+Nota: abrir index.html con doble clic en la computadora puede no mostrar
+el 3D en algunos navegadores; súbelo a un hosting para usarlo.
+
+MARCA DE AGUA
+Esta versión lleva la marca "REDESA · PROPUESTA". La versión final,
+sin marca, se entrega al formalizar el proyecto.

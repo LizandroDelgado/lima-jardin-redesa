@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lima Jardín Residencial · Propuesta REDESA</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --verde:#0f2622; --verde2:#16332d; --lima:#c4dc3c; --arena:#efe6d2; --arena-dim:#b8b19f; --line:rgba(239,230,210,.16);
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#08120f;color:var(--arena);font-family:var(--body);-webkit-font-smoothing:antialiased}
+body{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+
+/* ---------- escenario 16:9 escalado ---------- */
+#viewport{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center}
+.slide{position:absolute;inset:0;overflow:hidden;background:var(--verde);opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .6s ease}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide.on .bg.kb{animation:kb 14s ease-out both}
+@keyframes kb{from{transform:scale(1.06)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.slide,.slide.on{transition:none}.slide.on .bg.kb{animation:none}}
+.shade-l{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,18,15,.88) 0%,rgba(8,18,15,.55) 38%,rgba(8,18,15,0) 62%)}
+.shade-b{position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,18,15,.9) 0%,rgba(8,18,15,.35) 34%,rgba(8,18,15,0) 55%)}
+
+.eyebrow{font:500 15px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--lima)}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:104px;line-height:.95}
+h2{font-size:56px;line-height:1.02}
+.lead{font-size:24px;line-height:1.4;color:var(--arena);max-width:620px;text-wrap:pretty}
+.dim{color:var(--arena-dim)}
+.pad{position:absolute;left:84px;top:84px;right:84px;bottom:84px}
+
+/* pie de cada diapositiva */
+.foot{position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font:500 12.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(239,230,210,.72);background:linear-gradient(0deg,rgba(8,18,15,.75),rgba(8,18,15,0));z-index:5;pointer-events:none}
+.foot .wm b{color:var(--lima);font-weight:500}
+.foot .legal{letter-spacing:.04em;text-transform:none;font-family:var(--body);font-size:13.5px}
+
+/* portada */
+.cover .pad{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:40px}
+.cover h1 span{display:block;font:500 30px/1 var(--body);letter-spacing:.42em;text-transform:uppercase;color:var(--arena-dim);margin-top:18px}
+.cover .meta{display:flex;gap:28px;margin-top:34px;font-size:20px;color:var(--arena-dim)}
+.cover .meta b{color:var(--arena);font-weight:600}
+
+/* datos */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px;margin-top:40px;max-width:560px}
+.stats div{border-top:1px solid var(--line);padding-top:14px}
+.stats b{display:block;font:700 54px/1 var(--display);font-variant-numeric:tabular-nums}
+.stats small{font-size:17px;color:var(--arena-dim)}
+
+/* galerías */
+.cap{position:absolute;left:64px;bottom:72px;max-width:760px;z-index:2}
+.cap h2{margin:12px 0 12px}
+.grid2{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#08120f}
+.grid2 figure,.grid3 figure{position:relative;overflow:hidden}
+.grid2 img,.grid3 img{width:100%;height:100%;object-fit:cover;display:block}
+.grid3{position:absolute;inset:0;display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:1fr 1fr;gap:6px;background:#08120f}
+.grid3 figure:first-child{grid-row:1/3}
+figcaption{position:absolute;left:16px;top:16px;font:600 14px/1 var(--body);padding:8px 11px;border-radius:7px;background:rgba(15,38,34,.86);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:16px;padding:8px 12px;border-radius:999px;background:rgba(15,38,34,.8);border:1px solid var(--line)}
+
+/* plano */
+.plan{background:#f5f2ea;color:#14241f}
+.plan .head{position:absolute;left:64px;top:46px;right:64px;display:flex;align-items:flex-end;justify-content:space-between}
+.plan .head .eyebrow{color:#5b7a12}
+.plan .head h2{font-size:40px;margin-top:8px}
+.plan .head p{font-size:16px;color:#55605a;max-width:430px;text-align:right}
+.plan img{position:absolute;left:64px;right:64px;top:140px;width:calc(100% - 128px);height:690px;object-fit:contain;object-position:top center}
+.plan .foot{color:#4f5b55;background:none}
+.plan .foot .wm b{color:#5b7a12}
+
+/* visor 3D */
+.split{display:grid;grid-template-columns:600px 1fr;height:100%}
+.split .txt{padding:84px 56px 84px 84px;display:flex;flex-direction:column;justify-content:center;gap:20px;background:var(--verde)}
+.split .pic{position:relative;overflow:hidden}
+.split .pic img{width:100%;height:100%;object-fit:cover;object-position:left center;display:block}
+ul.ok{list-style:none;display:grid;gap:12px;font-size:20px;line-height:1.35}
+ul.ok li{display:grid;grid-template-columns:26px 1fr;gap:10px}
+ul.ok li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--lima);margin-top:8px}
+.cta{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:10px;padding:16px 24px;border-radius:12px;background:var(--lima);color:#16240b;font:700 20px/1 var(--body);text-decoration:none}
+.cta:hover{background:#d9ee57}
+.cta.ghost{background:transparent;color:var(--arena);border:1px solid var(--line)}
+.url{font:500 16px/1 var(--mono);color:var(--arena-dim);letter-spacing:.02em}
+
+/* tarjetas */
+.cards{display:grid;gap:18px;margin-top:38px}
+.cards.c4{grid-template-columns:repeat(4,1fr)}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.card{border:1px solid var(--line);border-radius:16px;padding:26px 24px;background:rgba(255,255,255,.035)}
+.card .n{font:700 46px/1 var(--display);color:var(--lima)}
+.card h3{font:700 22px/1.15 var(--display);margin:14px 0 8px}
+.card p{font-size:17px;line-height:1.4;color:var(--arena-dim)}
+.text-slide .pad{display:flex;flex-direction:column;justify-content:center}
+.text-slide{background:radial-gradient(120% 90% at 85% 0%,#1d3d35 0%,var(--verde) 55%)}
+.extra{margin-top:30px;border-top:1px solid var(--line);padding-top:22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.extra .eyebrow{margin-right:6px}
+.extra span{font-size:17px;padding:9px 14px;border-radius:999px;border:1px solid var(--line)}
+
+/* contacto */
+.contact .pad{display:flex;flex-direction:column;justify-content:center}
+.contact .who{margin-top:40px;font-size:30px;font-weight:600}
+.contact .tel{font:700 64px/1 var(--display);margin-top:10px;font-variant-numeric:tabular-nums}
+.contact .row{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+
+/* ---------- controles ---------- */
+#ui{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:14px;background:rgba(15,38,34,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);z-index:20;transition:opacity .4s}
+#ui button{border:0;background:transparent;width:44px;height:44px;border-radius:10px;display:grid;place-items:center}
+#ui button:hover,#ui button:focus-visible{background:rgba(255,255,255,.1);outline:none}
+#ui svg{width:22px;height:22px}
+#count{font:500 14px/1 var(--mono);min-width:64px;text-align:center;color:var(--arena-dim);font-variant-numeric:tabular-nums}
+#bar{position:fixed;left:0;top:0;height:3px;background:var(--lima);z-index:20;transition:width .4s ease}
+body.idle #ui{opacity:0}
+body.idle{cursor:none}
+
+/* ---------- celular vertical: diapositivas apiladas ---------- */
+@media (orientation:portrait) and (max-width:900px){
+  body{overflow:auto}
+  #viewport{position:static;display:block}
+  body{overflow-x:hidden}
+  #stage{position:static;width:100%;height:auto;transform:none!important}
+  .slide{width:100%}
+  .pad,.cap,.txt{min-width:0;overflow-wrap:anywhere}
+  .foot .wm{display:none}
+  .slide{position:relative;opacity:1;visibility:visible;min-height:auto;border-bottom:6px solid #08120f}
+  .slide.on .bg.kb{animation:none}
+  #ui,#bar{display:none}
+  .pad{position:relative;inset:auto;padding:28px 22px 64px}
+  h1{font-size:54px} h2{font-size:34px} .lead{font-size:18px}
+  .eyebrow{font-size:12px}
+  .cover{height:88vh}.cover .pad{position:absolute;inset:0;padding:22px 22px 70px}
+  .cover h1 span{font-size:18px;margin-top:10px}.cover .meta{flex-direction:column;gap:6px;font-size:16px;margin-top:20px}
+  .data{display:flex;flex-direction:column}.data .bg{position:relative;height:56vw}.data .shade-l{display:none}
+  .stats{gap:16px 20px;margin-top:22px}.stats b{font-size:36px}.stats small{font-size:14px}
+  .gal{display:flex;flex-direction:column}
+  .gal .bg{position:relative;height:56vw}.gal .shade-b{display:none}
+  .grid2,.grid3{position:relative;display:flex;flex-direction:column;gap:4px}
+  .grid2 figure,.grid3 figure{height:56vw}
+  .cap{position:relative;left:auto;bottom:auto;max-width:none;padding:22px 22px 64px}
+  .cap h2{margin:8px 0}
+  .chips span{font-size:14px}
+  .plan .head{position:relative;left:auto;top:auto;right:auto;display:block;padding:24px 22px 8px}
+  .plan .head h2{font-size:28px}.plan .head p{text-align:left;font-size:14px;margin-top:6px}
+  .plan img{position:relative;left:auto;right:auto;top:auto;width:100%;height:auto;padding:0 8px 60px}
+  .split{display:flex;flex-direction:column-reverse}
+  .split .pic{height:56vw}.split .txt{padding:24px 22px 64px}
+  ul.ok{font-size:16px}
+  .cards.c4,.cards.c3{grid-template-columns:1fr;margin-top:22px;gap:12px}
+  .card{padding:18px}.card .n{font-size:32px}.card h3{font-size:19px}.card p{font-size:15px}
+  .extra span{font-size:14px}
+  .contact .who{font-size:22px}.contact .tel{font-size:40px}
+  .cta{font-size:17px;padding:14px 18px}
+  .foot{height:40px;padding:0 14px;font-size:10px}.foot .legal{font-size:11px}
+}
+#shield{position:fixed;inset:0;z-index:9999;display:none;place-items:center;background:rgba(10,24,21,.55);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);text-align:center}
+#shield b{font:700 30px var(--display);color:var(--arena)}#shield small{display:block;font:500 12px var(--mono);letter-spacing:.14em;color:var(--lima);margin-top:8px;text-transform:uppercase}
+body.shielded #shield{display:grid}
+img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="shield" aria-hidden="true"><div><b>Lima Jardín Residencial</b><small>REDESA · Propuesta</small></div></div>
+<div id="viewport"><div id="stage">
+
+<!-- 1 portada -->
+<section class="slide cover" aria-label="Portada">
+  <img class="bg kb" src="../renders/acceso_noche.jpg" alt="Acceso principal de noche">
+  <div class="shade-b"></div><div class="shade-l"></div>
+  <div class="pad">
+    <div class="eyebrow">REDESA · Propuesta de áreas comunes</div>
+    <h1 style="margin-top:18px">Lima Jardín<span>Residencial</span></h1>
+    <div class="meta"><span><b>La Lima de Abajo</b>, Compostela, Nayarit</span><span>Noviembre 2026</span></div>
+  </div>
+  <div class="foot"><span class="wm"><b>REDESA</b> · Propuesta</span><span class="legal">Imágenes ilustrativas. Diseño sujeto a cambios.</span></div>
+</section>
+
+<!-- 2 el desarrollo -->
+<section class="slide data" aria-label="El desarrollo">
+  <img class="bg kb" src="../renders/aerea.jpg" alt="Vista aérea del desarrollo">
+  <div class="shade-l"></div>
+  <div class="pad">
+    <div class="eyebrow">El desarrollo</div>
+    <h2 style="margin:16px 0 18px;max-width:640px">Lotes listos para construir, rodeados de áreas verdes</h2>
+    <p class="lead dim">Avenida principal con palma real, barda perimetral y tres zonas de amenidades a pasos de cada lote.</p>
+    <div class="stats">
+      <div><b>83</b><small>lotes</small></div>
+      <div><b>3</b><small>fracciones</small></div>
+      <div><b>2.82</b><small>hectáreas</small></div>
+      <div><b>150–907</b><small>m² por lote</small></div>
+    </div>
+  </div>
+  <div class="foot"><span class="wm"><b>REDESA</b> · Propuesta</span><span class="legal">Imágenes ilustrativas. Diseño sujeto a cambios.</span></div>
+</section>
+
+<!-- 3 plano -->
+<section class="slide plan" aria-label="Distribución de áreas comunes">
+  <div class="head">
+    <div><div class="eyebrow">Distribución</div><h2>Propuesta de áreas comunes</h2></div>
+    <p>Concepto basado en el plano de lotificación. Medidas aproximadas, a validar con el desarrollador.</p>
+  </div>
+  <img src="plano.jpg" alt="Plano de distribución de áreas comunes">
+  <div class="foot"><span class="wm"><b>REDESA</b> · Propuesta</span><span class="legal">Imágenes ilustrativas. Diseño sujeto a cambios.</span></div>
+</section>
+
+<!-- 4 acceso -->
+<section class="slide gal" aria-label="Acceso principal">
+  <div class="grid2">
+    <figure><img src="../renders/acceso.jpg" alt="Acceso principal al atardecer"><figcaption>Atardecer</figcaption></figure>
+    <figure><img src="../renders/acceso_noche.jpg" alt="Acceso principal de noche"><figcaption>Noche</figcaption></figure>
+  </div>
+  <div class="shade-b"></div>
+  <div class="cap">
+    <div class="eyebrow">01 · Acceso principal</div>
+    <h2>Una entrada que se recuerda</h2>
+    <p class="lead">Portal de piedra con letrero iluminado, caseta de vigilancia sobre el camellón y plumas en los carriles de entrada y salida.</p>
+  </div>
+  <div class="foot"><span class="wm"><b>REDESA</b> · Propuesta</span><span class="legal">Imágenes ilustrativas. Diseño sujeto a cambios.</span></div>
+</section>
+
+<!-- 5 avenida -->
+<section class="slide gal" aria-label="Avenida principal">
+  <img class="bg kb" src="../renders/avenida.jpg" alt="Avenida principal">
+  <div class="shade-b"></div>
+  <div class="cap">
+    <div class="eyebrow">02 · Avenida principal</div>
+    <h2>Bulevar de palma real</h2>
+    <p class="lead">Camellón arbolado con jacarandas y primaveras, luminarias y banquetas que conectan cada lote con las amenidades.</p>
+  </div>
+  <div class="foot"><span class="wm"><b>REDESA</b> · Propuesta</span><span class="legal">Imágenes ilustrativas. Diseño sujeto a cambios.</span></div>
+</section>
+
+<!-- 6 parque lineal -->
+<section class="slide gal" aria-label="Parque lineal">
+  <div class="grid3">
+    <figure><img src="../renders/parque.jpg" alt="Parque lineal visto desde arriba"><figcaption>Parque lineal</figcaption></figure>
+    <figure><img src="../renders/juegos.jpg" alt="Zona infantil"><figcaption>Zona infantil y gazebo</figcaption></figure>
+    <figure><img src="../renders/fuente.jpg" alt="Plaza fuente"><figcaption>Plaza fuente</figcaption></figure>
+  </div>
+  <div class="shade-b" style="background:linear-gradient(0deg,rgba(8,18,15,.92) 0%,rgba(8,18,15,.4) 30%,rgba(8,18,15,0) 50%);right:38.7%"></div>
+  <div class="cap" style="max-width:820px">
+    <div class="eyebrow">03 · Parque lineal</div>
+    <h2>138 metros de áreas para toda la familia</h2>
+    <div class="chips"><span>Juegos infantiles</span><span>Gazebo lounge</span><span>Asadores</span><span>Casa club</span><span>Plaza fuente</span><span>Paseo peatonal</span></div>
+  </div>
+  <div class="foot"><span class="wm"><b>REDESA</b> · Propuesta</span><span class="legal">Imágenes ilustrativas. Diseño sujeto a cambios.</span></div>
+</section>
+
+<!-- 7 alberca y terraza -->
+<section class="slide gal" aria-label="Alberca principal y terraza">
+  <div class="grid3">
+    <figure><img src="../renders/alberca.jpg" alt="Alberca principal"><figcaption>Alberca principal</figcaption></figure>
+    <figure><img src="../renders/alberca_noche.jpg" alt="Alberca principal de noche"><figcaption>De noche</figcaption></figure>
+    <figure><img src="../renders/terraza.jpg" alt="Terraza y asadores"><figcaption>Terraza y asadores</figcaption></figure>
+  </div>
+  <div class="shade-b" style="background:linear-gradient(0deg,rgba(8,18,15,.92) 0%,rgba(8,18,15,.4) 30%,rgba(8,18,15,0) 50%);right:38.7%"></div>
+  <div class="cap" style="max-width:820px">
+    <div class="eyebrow">04 · Casa club y alberca</div>
+    <h2>El corazón social del desarrollo</h2>
+    <div class="chips"><span>Alberca con jacuzzi</span><span>Deck y camastros</span><span>Casa club con teja</span><span>Pérgola comedor</span><span>Fogatero</span></div>
+  </div>
+  <div class="foot"><span class="wm"><b>REDESA</b> · Propuesta</span><span class="legal">Imágenes ilustrativas. Diseño sujeto a cambios.</span></div>
+</section>
+
+<!-- 8 área verde 1 -->
+<section class="slide gal" aria-label="Área verde 1">
+  <div class="grid2">
+    <figure><img src="../renders/club.jpg" alt="Alberca del área verde 1"><figcaption>Alberca y palapa</figcaption></figure>
+    <figure><img src="../renders/temazcal.jpg" alt="Temazcal"><figcaption>Temazcal y jardín seco</figcaption></figure>
+  </div>
+  <div class="shade-b"></div>
+  <div class="cap">
+    <div class="eyebrow">05 · Área verde 1</div>
+    <h2>Club de bienestar</h2>
+    <p class="lead">Temazcal de adobe con jardín de agaves y piedra de río, palapa lounge, asadores y una segunda alberca rodeada de palmas.</p>
+  </div>
+  <div class="foot"><span class="wm"><b>REDESA</b> · Propuesta</span><span class="legal">Imágenes ilustrativas. Diseño sujeto a cambios.</span></div>
+</section>
+
+<!-- 9 área verde 2 -->
+<section class="slide gal" aria-label="Área verde 2, terraza mirador">
+  <div class="grid2">
+    <figure><img src="../renders/mirador.jpg" alt="Terraza mirador al atardecer"><figcaption>Atardecer</figcaption></figure>
+    <figure><img src="../renders/mirador_noche.jpg" alt="Terraza mirador de noche"><figcaption>Noche</figcaption></figure>
+  </div>
+  <div class="shade-b"></div>
+  <div class="cap">
+    <div class="eyebrow">06 · Área verde 2</div>
+    <h2>Terraza mirador</h2>
+    <p class="lead">Alberca, pérgola lounge con series de luces y fogatero para las tardes frente a los cerros.</p>
+  </div>
+  <div class="foot"><span class="wm"><b>REDESA</b> · Propuesta</span><span class="legal">Imágenes ilustrativas. Diseño sujeto a cambios.</span></div>
+</section>
+
+<!-- 10 visor 3D -->
+<section class="slide" aria-label="Recorrido 3D">
+  <div class="split">
+    <div class="txt">
+      <div class="eyebrow">Recorrido 3D en línea</div>
+      <h2>El comprador recorre el desarrollo desde su celular</h2>
+      <ul class="ok">
+        <li>Puntos de foto: al tocarlos, la cámara vuela al lugar y muestra la imagen</li>
+        <li>Recorrido automático por todas las vistas, de día y de noche</li>
+        <li>Buscador de lote con ficha: número, fracción, superficie y medidas</li>
+        <li>Link directo a cada lote para compartirlo por WhatsApp</li>
+        <li>Modo caminar a la altura de una persona</li>
+        <li>Un solo enlace, sin instalar nada</li>
+      </ul>
+      <a class="cta" href="../" target="_blank" rel="noopener">Abrir el recorrido 3D <span aria-hidden="true">→</span></a>
+      <div class="url" id="siteUrl"></div>
+    </div>
+    <div class="pic"><img src="visor.jpg" alt="Recorrido 3D del desarrollo con puntos de foto"></div>
+  </div>
+  <div class="foot"><span class="wm"><b>REDESA</b> · Propuesta</span><span class="legal">Imágenes ilustrativas. Diseño sujeto a cambios.</span></div>
+</section>
+
+<!-- 11 qué incluye -->
+<section class="slide text-slide" aria-label="Qué incluye la propuesta">
+  <div class="pad">
+    <div class="eyebrow">Qué incluye</div>
+    <h2 style="margin-top:14px;max-width:1000px">Material listo para vender desde el primer día</h2>
+    <div class="cards c4">
+      <div class="card"><div class="n">14</div><h3>Imágenes en alta resolución</h3><p>Acceso, avenida y todas las amenidades, con vistas de día y de noche.</p></div>
+      <div class="card"><div class="n">5</div><h3>Formatos verticales</h3><p>Listos para historias, estados y anuncios en redes sociales.</p></div>
+      <div class="card"><div class="n">3D</div><h3>Recorrido en línea</h3><p>Modelo navegable con puntos de foto, fichas de lote y recorrido automático.</p></div>
+      <div class="card"><div class="n">1</div><h3>Plano de distribución</h3><p>Ubicación y medidas aproximadas de todas las áreas comunes.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="wm"><b>REDESA</b> · Propuesta</span><span class="legal">Imágenes ilustrativas. Diseño sujeto a cambios.</span></div>
+</section>
+
+<!-- 12 puntos a validar -->
+<section class="slide text-slide" aria-label="Puntos a validar">
+  <div class="pad">
+    <div class="eyebrow">Puntos a validar con ustedes</div>
+    <h2 style="margin-top:14px;max-width:1100px">Para que las imágenes coincidan con lo que se va a construir</h2>
+    <div class="cards c4">
+      <div class="card"><h3>Calle de acceso</h3><p>Propuesta en los 10 m del plano: banquetas de 1.0 m, dos carriles de 3.0 m y camellón de 2.0 m con caseta.</p></div>
+      <div class="card"><h3>Alberca principal</h3><p>El plano anota 15 × 5 m y la propuesta muestra 18 × 4 m. Confirmar la medida final.</p></div>
+      <div class="card"><h3>Áreas de donación</h3><p>Confirmar qué superficies cuentan como donación según la normativa municipal.</p></div>
+      <div class="card"><h3>Camino de acceso</h3><p>Las imágenes muestran el camino pavimentado. Confirmar si se va a pavimentar.</p></div>
+    </div>
+    <p class="lead dim" style="margin-top:30px;max-width:1100px">También: en la propuesta la avenida mide 10 m en todo su largo para que las banquetas queden en línea recta (en el plano, las Fracciones 2 y 3 tienen 12 m entre lotes; los lotes no cambian); el escalón de 1 m en la manzana 1, donde los lotes de 171 m² de la Fracción 2 (9 m de frente) colindan con los de 200 m² de la Fracción 1 (10 m); las medidas de baños en casa club y áreas verdes, y el uso del terreno junto a la barda.</p>
+  </div>
+  <div class="foot"><span class="wm"><b>REDESA</b> · Propuesta</span><span class="legal">Imágenes ilustrativas. Diseño sujeto a cambios.</span></div>
+</section>
+
+<!-- 13 siguientes pasos -->
+<section class="slide text-slide" aria-label="Siguientes pasos">
+  <div class="pad">
+    <div class="eyebrow">Siguientes pasos</div>
+    <h2 style="margin-top:14px">Cómo avanzamos</h2>
+    <div class="cards c4">
+      <div class="card"><div class="n">1</div><h3>Revisión</h3><p>Recorren las imágenes y el 3D y nos dicen qué ajustar.</p></div>
+      <div class="card"><div class="n">2</div><h3>Aprobación</h3><p>Validamos la distribución y los puntos pendientes.</p></div>
+      <div class="card"><div class="n">3</div><h3>Ajustes</h3><p>Aplicamos los cambios acordados en imágenes y recorrido.</p></div>
+      <div class="card"><div class="n">4</div><h3>Entrega final</h3><p>Archivos en alta resolución sin marca de agua, listos para promoción.</p></div>
+    </div>
+    <div class="extra">
+      <span class="eyebrow">Servicios adicionales</span>
+      <span>Video promocional para redes</span><span>Recorrido 360°</span><span>Video animado del recorrido</span>
+    </div>
+  </div>
+  <div class="foot"><span class="wm"><b>REDESA</b> · Propuesta</span><span class="legal">Imágenes ilustrativas. Diseño sujeto a cambios.</span></div>
+</section>
+
+<!-- 14 contacto -->
+<section class="slide contact" aria-label="Contacto">
+  <img class="bg kb" src="../renders/mirador_noche.jpg" alt="Terraza mirador de noche">
+  <div class="shade-l" style="background:linear-gradient(90deg,rgba(8,18,15,.92) 0%,rgba(8,18,15,.6) 45%,rgba(8,18,15,.1) 75%)"></div>
+  <div class="pad">
+    <div class="eyebrow">Contacto</div>
+    <h2 style="margin-top:14px;max-width:720px">Recorra Lima Jardín y díganos qué ajustar</h2>
+    <div class="who">Cristian Lizandro Delgado Salcedo</div>
+    <div class="tel">33 2279 7345</div>
+    <div class="row">
+      <a class="cta" href="https://wa.me/523322797345" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a class="cta ghost" href="../" target="_blank" rel="noopener">Abrir el recorrido 3D</a>
+    </div>
+  </div>
+  <div class="foot"><span class="wm"><b>REDESA</b> · Propuesta</span><span class="legal">Imágenes ilustrativas. Diseño sujeto a cambios.</span></div>
+</section>
+
+</div></div>
+
+<nav id="ui" aria-label="Controles de la presentación">
+  <button id="prev" aria-label="Diapositiva anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span id="count" aria-live="polite">1 / 14</span>
+  <button id="next" aria-label="Diapositiva siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="fs" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')],stage=document.getElementById('stage');
+  const count=document.getElementById('count'),bar=document.getElementById('bar');
+  const portrait=()=>matchMedia('(orientation:portrait) and (max-width:900px)').matches;
+  let i=0;
+  const u=document.getElementById('siteUrl');
+  if(u){try{u.textContent=new URL('../',location.href).href.replace(/^https?:\/\//,'').replace(/\/$/,'');}catch(e){}}
+  function fit(){if(portrait()){stage.style.transform='none';return;}
+    const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+  function go(n){n=Math.max(0,Math.min(slides.length-1,n));if(n===i&&slides[n].classList.contains('on'))return;
+    slides[i].classList.remove('on');i=n;slides[i].classList.add('on');
+    count.textContent=(i+1)+' / '+slides.length;bar.style.width=((i+1)/slides.length*100)+'%';
+    try{history.replaceState(null,'','#'+(i+1));}catch(e){}
+    const nx=slides[i+1];if(nx)nx.querySelectorAll('img').forEach(im=>{if(!im.complete){}});}
+  const h=parseInt((location.hash||'').slice(1),10);
+  slides[0].classList.add('on');go(h>0?h-1:0);
+  document.getElementById('prev').onclick=()=>go(i-1);
+  document.getElementById('next').onclick=()=>go(i+1);
+  document.getElementById('fs').onclick=()=>{const d=document.documentElement;
+    if(!document.fullscreenElement){(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d);}else{(document.exitFullscreen||document.webkitExitFullscreen).call(document);}};
+  addEventListener('keydown',e=>{if(portrait())return;
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1);}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1);}
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+    else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();});
+  let x0=null,y0=null;
+  addEventListener('touchstart',e=>{if(portrait())return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(i+(dx<0?1:-1));x0=null;},{passive:true});
+  document.getElementById('viewport').addEventListener('click',e=>{if(portrait()||e.target.closest('a,button'))return;
+    go(i+(e.clientX>innerWidth/3?1:-1));});
+  let t;const wake=()=>{document.body.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>document.body.classList.add('idle'),3000);};
+  addEventListener('mousemove',wake);wake();
+  addEventListener('resize',fit);fit();
+})();
+(function(){const B=document.body;let t;const on=()=>B.classList.add('shielded'),off=()=>B.classList.remove('shielded');
+  addEventListener('blur',on);addEventListener('focus',off);document.addEventListener('visibilitychange',()=>{document.hidden?on():off();});
+  const later=()=>{clearTimeout(t);t=setTimeout(()=>{if(document.hasFocus())off();},1800);};
+  addEventListener('keyup',e=>{if(e.key==='PrintScreen'){on();try{navigator.clipboard&&navigator.clipboard.writeText('Lima Jardín Residencial · REDESA');}catch(_){}later();}});
+  addEventListener('keydown',e=>{if(e.key==='PrintScreen'||(e.metaKey&&e.shiftKey&&['3','4','5','s','S'].includes(e.key))){on();later();}});
+  document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault();});
+})();
+</script>
+</body>
+</html>
